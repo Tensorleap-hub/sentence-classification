@@ -88,8 +88,8 @@ duplicate or fork the encoding logic — change it in one place.
 
 - **`leap_integration.py` + `leap.yaml`** — the decorator-style Tensorleap
   integration. `preprocess()` reads the split from a config-driven dir
-  (`SENTENCE_CLF_DATA_DIR`, default `data/processed/`; the dataset is *mounted* on the
-  platform, so it is **not** bundled in `leap.yaml`). One input encoder
+  (`SENTENCE_CLF_DATA_DIR`, default `data/processed/`, which `leap.yaml` bundles so
+  the platform reads it without a data volume or S3 access). One input encoder
   (`tokens`), one-hot GT (`assertion`), ONNX `load_model`, plus cross-entropy
   loss, accuracy metric, class-probability + decoded-token visualizers, and
   metadata. All postprocessing (softmax/argmax) lives in these decorated

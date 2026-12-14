@@ -30,11 +30,12 @@ poetry run python scripts/download_data.py    # -> data/raw/ (anonymous Kaggle d
 poetry run python scripts/prepare_data.py      # -> data/processed/{train,val}.csv, labels.json
 ```
 
-## 3. Place the data in the Tensorleap data volume (required for the platform)
+## 3. Place the data in the Tensorleap data volume (optional)
 
-Tensorleap can only read data that lives in its **data volume** — the dataset is
-*not* bundled with the integration code. Find the data volume and copy the split
-into a per-project folder:
+The processed split is bundled with the integration code (`leap.yaml` includes
+`data/processed/`), so a plain `leap push` works without this step. Use a data
+volume only if you want the platform to read a different copy of the split: find
+the data volume and copy the split into a per-project folder:
 
 ```bash
 # Local server: find the data-volume host path
@@ -98,7 +99,7 @@ dataset from the path resolved in step 3.
 | Artifact | Destination |
 |---|---|
 | `leap_integration.py`, `leap.yaml`, `config.json`, `tokenizer/`, `sentence_clf/`, `requirements.txt` | bundled via `leap.yaml` `include` |
-| dataset (`train.csv`, `val.csv`) | Tensorleap **data volume** (step 3) |
+| dataset (`data/processed/train.csv`, `val.csv`, `labels.json`, ~2 MB) | bundled via `leap.yaml` `include`; a data-volume copy (step 3) overrides it when `SENTENCE_CLF_DATA_DIR` or `data_dir` points there |
 | `model/model.onnx` | uploaded to Tensorleap **separately** (not in `leap.yaml`) |
 
 See `CLAUDE.md` for architecture and implementation details.

@@ -8,8 +8,11 @@ include:
     - config.json
     - tokenizer/**
     - sentence_clf/**.py
+    - data/processed/train.csv
+    - data/processed/val.csv
+    - data/processed/labels.json
 exclude:
     - .git/**
     - .venv/**
-    - data/**
+    - data/raw/**
 pythonVersion: py310

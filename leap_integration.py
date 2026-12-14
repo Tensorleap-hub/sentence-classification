@@ -55,11 +55,11 @@ from sentence_clf.text import (
 )
 
 # --- paths / config ---------------------------------------------------------
-# config.json is the single source of truth shared with training. Model and
-# tokenizer are bundled code/assets (listed in leap.yaml). The DATASET is NOT
-# bundled: it's hosted public-read in S3 and pulled into DATA_DIR on demand (see
-# ensure_dataset). DATA_DIR is config-driven: SENTENCE_CLF_DATA_DIR if set, else
-# config.json's "data_dir" if present, else a portable local default.
+# config.json is the single source of truth shared with training. The tokenizer
+# and the processed split (data/processed/, ~2 MB) are bundled by leap.yaml, so the
+# platform reads the same files as a local run. DATA_DIR is config-driven:
+# SENTENCE_CLF_DATA_DIR if set, else config.json's "data_dir" if present, else the
+# bundled data/processed/. ensure_dataset() pulls from S3 only if those are missing.
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "config.json").read_text())
 DATA_DIR = Path(
@@ -68,7 +68,7 @@ DATA_DIR = Path(
     or str(ROOT / "data" / "processed")
 )
 
-# Public S3 location of the dataset (anonymous read; see ensure_dataset).
+# S3 fallback for the dataset (anonymous read; see ensure_dataset).
 DATASET_S3_BUCKET = CONFIG.get("dataset_s3_bucket", "tensorleap-assets")
 DATASET_S3_PREFIX = CONFIG.get("dataset_s3_prefix", "public-datasets/sentence-classification")
 DATASET_S3_REGION = CONFIG.get("dataset_s3_region", "us-east-1")
